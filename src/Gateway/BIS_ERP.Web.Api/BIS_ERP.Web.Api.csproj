@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="14.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Identity\BIS_ERP.Modules.Identity.Api\BIS_ERP.Modules.Identity.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Inventory\BIS_ERP.Modules.Inventory.Api\BIS_ERP.Modules.Inventory.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Finance\BIS_ERP.Modules.Finance.Api\BIS_ERP.Modules.Finance.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Sales\BIS_ERP.Modules.Sales.Api\BIS_ERP.Modules.Sales.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Purchasing\BIS_ERP.Modules.Purchasing.Api\BIS_ERP.Modules.Purchasing.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\HR\BIS_ERP.Modules.HR.Api\BIS_ERP.Modules.HR.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Payroll\BIS_ERP.Modules.Payroll.Api\BIS_ERP.Modules.Payroll.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\POS\BIS_ERP.Modules.POS.Api\BIS_ERP.Modules.POS.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Manufacturing\BIS_ERP.Modules.Manufacturing.Api\BIS_ERP.Modules.Manufacturing.Api.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,49 @@
+<div class="welcome-section">
+  <h1>أهلاً بك مجدداً، {{ userName() }}! 👋</h1>
+  <p>إليك ملخص سريع لأداء النظام اليوم.</p>
+</div>
+
+<div class="stats-grid">
+  @for (stat of stats(); track stat.title) {
+    <div class="stat-card animate-fade-in">
+      <div class="stat-icon" [style.background-color]="stat.color + '20'" [style.color]="stat.color">
+        <span class="material-icons">{{ stat.icon }}</span>
+      </div>
+      <div class="stat-info">
+        <h3>{{ stat.title }}</h3>
+        <p class="value">{{ stat.value }}</p>
+        <span class="trend" [class.trend-up]="stat.trend.startsWith('+')" [class.trend-down]="stat.trend.startsWith('-')">
+          {{ stat.trend }} مقارنة بالشهر السابق
+        </span>
+      </div>
+    </div>
+  }
+</div>
+
+<div class="dashboard-grid">
+  <div class="grid-card glass">
+    <div class="card-header">
+      <h3>أداء المبيعات</h3>
+      <span class="badge">مباشر</span>
+    </div>
+    <div class="chart-container">
+      <canvas baseChart
+        [data]="lineChartData"
+        [options]="lineChartOptions"
+        [type]="'line'">
+      </canvas>
+    </div>
+  </div>
+  <div class="grid-card glass">
+    <div class="card-header">
+      <h3>توزيع الأصناف</h3>
+    </div>
+    <div class="chart-container">
+      <canvas baseChart
+        [data]="pieChartData"
+        [options]="pieChartOptions"
+        [type]="'pie'">
+      </canvas>
+    </div>
+  </div>
+</div>

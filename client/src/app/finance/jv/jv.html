@@ -1,0 +1,98 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="header-info">
+      <h1>قيد يومية جديد</h1>
+      <p>إدخال العمليات المالية اليدوية وتعديل الأرصدة</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" (click)="reset()">
+        <span class="material-icons">refresh</span>
+        إعادة تعيين
+      </button>
+      <button class="btn btn-primary" (click)="save()" [disabled]="!isBalanced">
+        <span class="material-icons">save</span>
+        حفظ وترحيل القيد
+      </button>
+    </div>
+  </div>
+
+  <div class="card glass animate-fade-in">
+    <div class="jv-header">
+      <div class="input-group">
+        <label>تاريخ القيد</label>
+        <input type="date" [(ngModel)]="voucherDate" class="form-control">
+      </div>
+      <div class="input-group full-width">
+        <label>البيان / الوصف</label>
+        <input type="text" [(ngModel)]="description" placeholder="وصف عام للقيد..." class="form-control">
+      </div>
+    </div>
+
+    <div class="jv-table-container">
+      <table class="data-table jv-table">
+        <thead>
+          <tr>
+            <th width="30%">الحساب</th>
+            <th width="15%">مدين (Debit)</th>
+            <th width="15%">دائن (Credit)</th>
+            <th>البيان الفرعي</th>
+            <th width="50px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of entries(); track $index) {
+            <tr>
+              <td>
+                <select [(ngModel)]="entry.accountId" class="form-control">
+                  <option value="">اختر الحساب...</option>
+                  @for (acc of accounts(); track acc.id) {
+                    <option [value]="acc.id">{{ acc.code }} - {{ acc.name }}</option>
+                  }
+                </select>
+              </td>
+              <td>
+                <input type="number" [(ngModel)]="entry.debit" class="form-control amount-input text-debit" (change)="entry.credit = 0">
+              </td>
+              <td>
+                <input type="number" [(ngModel)]="entry.credit" class="form-control amount-input text-credit" (change)="entry.debit = 0">
+              </td>
+              <td>
+                <input type="text" [(ngModel)]="entry.memo" placeholder="ملاحظة السطر..." class="form-control">
+              </td>
+              <td>
+                <button class="btn-icon btn-delete" (click)="removeEntry($index)" title="حذف السطر">
+                  <span class="material-icons">delete_outline</span>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr class="totals-row">
+            <td>الإجمالي</td>
+            <td class="text-debit">{{ totalDebit | number:'1.2-2' }}</td>
+            <td class="text-credit">{{ totalCredit | number:'1.2-2' }}</td>
+            <td colspan="2">
+              <div class="balance-status" [class.balanced]="isBalanced">
+                @if (isBalanced) {
+                  <span class="material-icons">check_circle</span>
+                  <span>القيد متوازن</span>
+                } @else {
+                  <span class="material-icons">warning</span>
+                  <span>الفرق: {{ (totalDebit - totalCredit) | number:'1.2-2' }}</span>
+                }
+              </div>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="table-actions">
+      <button class="btn btn-ghost" (click)="addEntry()">
+        <span class="material-icons">add</span>
+        إضافة سطر جديد
+      </button>
+    </div>
+  </div>
+</div>

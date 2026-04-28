@@ -1,0 +1,108 @@
+<div class="dashboard-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar glass">
+    <div class="sidebar-header">
+      <img src="/logo.png" alt="Logo" class="logo-small">
+      <h2>BIS ERP</h2>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+        <span class="material-icons">dashboard</span>
+        لوحة التحكم
+      </a>
+      <div class="nav-group" [class.expanded]="expandedMenus()['finance']">
+        <a class="nav-item" (click)="toggleMenu('finance')">
+          <span class="material-icons">account_balance</span>
+          <span>المحاسبة</span>
+          <span class="material-icons expand-icon">{{ expandedMenus()['finance'] ? 'expand_less' : 'expand_more' }}</span>
+        </a>
+        <div class="sub-nav">
+          <a routerLink="/dashboard/finance/jv" routerLinkActive="active" class="sub-nav-item">
+            <span class="material-icons">article</span>
+            قيد يومية
+          </a>
+          <a routerLink="/dashboard/finance/coa" routerLinkActive="active" class="sub-nav-item">
+            <span class="material-icons">account_tree</span>
+            شجرة الحسابات
+          </a>
+          <a routerLink="/dashboard/finance/cost-centers" routerLinkActive="active" class="sub-nav-item">
+            <span class="material-icons">pie_chart</span>
+            مراكز التكلفة
+          </a>
+          <a routerLink="/dashboard/finance/reports" routerLinkActive="active" class="sub-nav-item">
+            <span class="material-icons">assessment</span>
+            التقارير المالية
+          </a>
+        </div>
+      </div>
+      <a routerLink="/dashboard/inventory/items" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">inventory_2</span>
+        المخزون
+      </a>
+      <a routerLink="/dashboard/sales" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">shopping_cart</span>
+        المبيعات
+      </a>
+      <a routerLink="/dashboard/purchasing" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">shopping_basket</span>
+        المشتريات
+      </a>
+      <a routerLink="/dashboard/hr" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">badge</span>
+        الموارد البشرية
+      </a>
+      <a routerLink="/dashboard/payroll" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">payments</span>
+        الرواتب
+      </a>
+      <a routerLink="/dashboard/pos" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">point_of_sale</span>
+        نقطة البيع (POS)
+      </a>
+      <a routerLink="/dashboard/manufacturing" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">precision_manufacturing</span>
+        التصنيع
+      </a>
+      <a routerLink="/dashboard/settings" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">settings</span>
+        الإعدادات
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-logout" (click)="logout()">
+        <span class="material-icons">logout</span>
+        تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="dashboard-header glass">
+      <div class="search-bar">
+        <span class="material-icons">search</span>
+        <input type="text" placeholder="البحث في النظام...">
+      </div>
+      <div class="header-actions">
+        <button (click)="toggleDarkMode()" class="btn-icon">
+          <span class="material-icons">{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</span>
+        </button>
+        <button class="btn-notifications">
+          <span class="material-icons">notifications</span>
+        </button>
+        <div class="user-profile" (click)="logout()">
+          <span>{{ userName() }}</span>
+          <div class="avatar">M</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">

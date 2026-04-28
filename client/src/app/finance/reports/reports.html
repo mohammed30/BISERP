@@ -1,0 +1,86 @@
+<div class="page-container no-print-margin">
+  <div class="page-header no-print">
+    <div class="header-info">
+      <h1>التقارير المالية</h1>
+      <p>تحليل الأداء المالي والميزانيات العمومية</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" (click)="print()">
+        <span class="material-icons">print</span>
+        طباعة التقرير
+      </button>
+    </div>
+  </div>
+
+  <div class="report-tabs no-print">
+    <button class="tab-btn" [class.active]="activeReport() === 'trial-balance'" (click)="setReport('trial-balance')">ميزان المراجعة</button>
+    <button class="tab-btn" [class.active]="activeReport() === 'income-statement'" (click)="setReport('income-statement')">قائمة الدخل</button>
+    <button class="tab-btn" [class.active]="activeReport() === 'balance-sheet'" (click)="setReport('balance-sheet')">الميزانية العمومية</button>
+  </div>
+
+  <div class="card glass animate-fade-in report-content">
+    <div class="report-header">
+      <div class="company-brand">
+        <h2>BIS ERP - النظام المالي</h2>
+        <h3>{{ activeReport() === 'trial-balance' ? 'ميزان المراجعة' : (activeReport() === 'income-statement' ? 'قائمة الدخل' : 'الميزانية العمومية') }}</h3>
+        <p>بتاريخ: {{ today | date:'dd/MM/yyyy' }}</p>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="loading-shimmer">جاري تحميل البيانات...</div>
+    } @else {
+      <table class="data-table report-table">
+        <thead>
+          @if (activeReport() === 'trial-balance') {
+            <tr>
+              <th>كود الحساب</th>
+              <th>اسم الحساب</th>
+              <th class="text-right">مدين</th>
+              <th class="text-right">دائن</th>
+            </tr>
+          } @else {
+            <tr>
+              <th>كود الحساب</th>
+              <th>اسم الحساب</th>
+              <th class="text-right">المبلغ</th>
+            </tr>
+          }
+        </thead>
+        <tbody>
+          @for (item of reportData(); track item.code) {
+            <tr>
+              <td><code>{{ item.code }}</code></td>
+              <td>{{ item.name }}</td>
+              
+              @if (activeReport() === 'trial-balance') {
+                <td class="text-right text-debit">{{ item.debit | number:'1.2-2' }}</td>
+                <td class="text-right text-credit">{{ item.credit | number:'1.2-2' }}</td>
+              } @else {
+                <td class="text-right" [class.text-debit]="item.balance > 0" [class.text-credit]="item.balance < 0">
+                    {{ (item.balance < 0 ? -item.balance : item.balance) | number:'1.2-2' }}
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          @if (activeReport() === 'trial-balance') {
+            <tr class="totals-row">
+              <td colspan="2">الإجمالي</td>
+              <td class="text-right">{{ totalDebit | number:'1.2-2' }}</td>
+              <td class="text-right">{{ totalCredit | number:'1.2-2' }}</td>
+            </tr>
+          } @else if (activeReport() === 'income-statement') {
+            <tr class="totals-row highlight">
+              <td colspan="2">صافي الربح / الخسارة</td>
+              <td class="text-right" [class.text-debit]="netProfit < 0" [class.text-credit]="netProfit > 0">
+                {{ (netProfit < 0 ? -netProfit : netProfit) | number:'1.2-2' }}
+              </td>
+            </tr>
+          }
+        </tfoot>
+      </table>
+    }
+  </div>
+</div>

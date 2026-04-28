@@ -1,0 +1,50 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="header-info">
+      <h1>شجرة مراكز التكلفة</h1>
+      <p>إدارة وتحليل المصاريف والإيرادات حسب الأقسام والفروع</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary">
+        <span class="material-icons">add</span>
+        إضافة مركز تكلفة
+      </button>
+    </div>
+  </div>
+
+  <div class="card glass animate-fade-in">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th width="20%">الكود</th>
+          <th>اسم مركز التكلفة</th>
+          <th>الوصف</th>
+          <th width="15%">الحالة</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cc of centers(); track cc.id) {
+          <tr>
+            <td><code>{{ cc.code }}</code></td>
+            <td [style.padding-right.px]="(cc.code.split('-').length - 2) * 20">
+              @if (cc.isGroup) {
+                <span class="material-icons folder-icon">business</span>
+              } @else {
+                <span class="material-icons file-icon">place</span>
+              }
+              {{ cc.name }}
+            </td>
+            <td>{{ cc.description }}</td>
+            <td>
+              <span class="badge" [class.badge-group]="cc.isGroup">
+                {{ cc.isGroup ? 'رئيسي' : 'فرعي' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="empty-msg">لا يوجد مراكز تكلفة معرفة</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

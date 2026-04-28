@@ -1,0 +1,49 @@
+<div class="feature-container">
+  <div class="header">
+    <h1>حركات المخزون</h1>
+  </div>
+
+  <div class="card glass">
+    <h3>تسجيل حركة يدوية (تسوية)</h3>
+    <form (ngSubmit)="submit()" class="form-grid">
+      <div class="form-group">
+        <label>الصنف</label>
+        <select [(ngModel)]="transaction.itemId" name="itemId" required>
+          @for (item of items(); track item.id) {
+            <option [value]="item.id">{{ item.name }} ({{ item.code }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>المستودع</label>
+        <select [(ngModel)]="transaction.warehouseId" name="warehouseId" required>
+          @for (w of warehouses(); track w.id) {
+            <option [value]="w.id">{{ w.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>الكمية (موجب للإضافة، سالب للخصم)</label>
+        <input type="number" [(ngModel)]="transaction.quantity" name="quantity" required>
+      </div>
+
+      <div class="form-group">
+        <label>رقم المرجع</label>
+        <input type="text" [(ngModel)]="transaction.referenceNumber" name="ref" placeholder="مثلاً: ADJ-001">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">حفظ الحركة</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label { font-size: 0.9rem; font-weight: 500; }
+  .form-actions { grid-column: span 2; margin-top: 1rem; }
+</style>

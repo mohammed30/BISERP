@@ -1,0 +1,58 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/BIS_ERP.Web.Api/BIS_ERP.Web.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Finance/">
+    <Project Path="src/Modules/Finance/BIS_ERP.Modules.Finance.Api/BIS_ERP.Modules.Finance.Api.csproj" />
+    <Project Path="src/Modules/Finance/BIS_ERP.Modules.Finance.Domain/BIS_ERP.Modules.Finance.Domain.csproj" />
+    <Project Path="src/Modules/Finance/BIS_ERP.Modules.Finance.Infrastructure/BIS_ERP.Modules.Finance.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/HR/">
+    <Project Path="src/Modules/HR/BIS_ERP.Modules.HR.Api/BIS_ERP.Modules.HR.Api.csproj" />
+    <Project Path="src/Modules/HR/BIS_ERP.Modules.HR.Domain/BIS_ERP.Modules.HR.Domain.csproj" />
+    <Project Path="src/Modules/HR/BIS_ERP.Modules.HR.Infrastructure/BIS_ERP.Modules.HR.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/BIS_ERP.Modules.Identity.Api/BIS_ERP.Modules.Identity.Api.csproj" />
+    <Project Path="src/Modules/Identity/BIS_ERP.Modules.Identity.Application/BIS_ERP.Modules.Identity.Application.csproj" />
+    <Project Path="src/Modules/Identity/BIS_ERP.Modules.Identity.Domain/BIS_ERP.Modules.Identity.Domain.csproj" />
+    <Project Path="src/Modules/Identity/BIS_ERP.Modules.Identity.Infrastructure/BIS_ERP.Modules.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Inventory/">
+    <Project Path="src/Modules/Inventory/BIS_ERP.Modules.Inventory.Api/BIS_ERP.Modules.Inventory.Api.csproj" />
+    <Project Path="src/Modules/Inventory/BIS_ERP.Modules.Inventory.Domain/BIS_ERP.Modules.Inventory.Domain.csproj" />
+    <Project Path="src/Modules/Inventory/BIS_ERP.Modules.Inventory.Infrastructure/BIS_ERP.Modules.Inventory.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Manufacturing/">
+    <Project Path="src/Modules/Manufacturing/BIS_ERP.Modules.Manufacturing.Api/BIS_ERP.Modules.Manufacturing.Api.csproj" />
+    <Project Path="src/Modules/Manufacturing/BIS_ERP.Modules.Manufacturing.Domain/BIS_ERP.Modules.Manufacturing.Domain.csproj" />
+    <Project Path="src/Modules/Manufacturing/BIS_ERP.Modules.Manufacturing.Infrastructure/BIS_ERP.Modules.Manufacturing.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Payroll/">
+    <Project Path="src/Modules/Payroll/BIS_ERP.Modules.Payroll.Api/BIS_ERP.Modules.Payroll.Api.csproj" />
+    <Project Path="src/Modules/Payroll/BIS_ERP.Modules.Payroll.Domain/BIS_ERP.Modules.Payroll.Domain.csproj" />
+    <Project Path="src/Modules/Payroll/BIS_ERP.Modules.Payroll.Infrastructure/BIS_ERP.Modules.Payroll.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/POS/">
+    <Project Path="src/Modules/POS/BIS_ERP.Modules.POS.Api/BIS_ERP.Modules.POS.Api.csproj" />
+    <Project Path="src/Modules/POS/BIS_ERP.Modules.POS.Domain/BIS_ERP.Modules.POS.Domain.csproj" />
+    <Project Path="src/Modules/POS/BIS_ERP.Modules.POS.Infrastructure/BIS_ERP.Modules.POS.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Purchasing/">
+    <Project Path="src/Modules/Purchasing/BIS_ERP.Modules.Purchasing.Api/BIS_ERP.Modules.Purchasing.Api.csproj" />
+    <Project Path="src/Modules/Purchasing/BIS_ERP.Modules.Purchasing.Domain/BIS_ERP.Modules.Purchasing.Domain.csproj" />
+    <Project Path="src/Modules/Purchasing/BIS_ERP.Modules.Purchasing.Infrastructure/BIS_ERP.Modules.Purchasing.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Sales/">
+    <Project Path="src/Modules/Sales/BIS_ERP.Modules.Sales.Api/BIS_ERP.Modules.Sales.Api.csproj" />
+    <Project Path="src/Modules/Sales/BIS_ERP.Modules.Sales.Domain/BIS_ERP.Modules.Sales.Domain.csproj" />
+    <Project Path="src/Modules/Sales/BIS_ERP.Modules.Sales.Infrastructure/BIS_ERP.Modules.Sales.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/BIS_ERP.Shared.Application/BIS_ERP.Shared.Application.csproj" />
+    <Project Path="src/Shared/BIS_ERP.Shared.Domain/BIS_ERP.Shared.Domain.csproj" />
+    <Project Path="src/Shared/BIS_ERP.Shared.Infrastructure/BIS_ERP.Shared.Infrastructure.csproj" />
+  </Folder>
+</Solution>

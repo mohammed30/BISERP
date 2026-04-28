@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\BIS_ERP.Modules.Identity.Domain\BIS_ERP.Modules.Identity.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Shared\BIS_ERP.Shared.Application\BIS_ERP.Shared.Application.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

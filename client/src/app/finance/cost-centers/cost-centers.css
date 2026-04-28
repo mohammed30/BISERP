@@ -1,0 +1,7 @@
+/* Empty for now as it uses global styles mostly, but can add specific ones here */
+.empty-msg {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+  font-style: italic;
+}

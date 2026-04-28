@@ -1,0 +1,35 @@
+<div class="feature-container">
+  <div class="header">
+    <h1>المستودعات</h1>
+    <button class="btn btn-primary">إضافة مستودع</button>
+  </div>
+
+  <div class="card glass">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>كود المستودع</th>
+          <th>الاسم</th>
+          <th>الموقع</th>
+          <th>الحالة</th>
+          <th>العمليات</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (w of warehouses(); track w.id) {
+          <tr>
+            <td><code>{{ w.code }}</code></td>
+            <td>{{ w.name }}</td>
+            <td>{{ w.location }}</td>
+            <td>{{ w.isActive ? 'نشط' : 'معطل' }}</td>
+            <td>
+               <button class="btn-icon"><span class="material-icons">edit</span></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="empty-msg">لا توجد مستودعات</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

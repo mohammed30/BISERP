@@ -1,0 +1,44 @@
+<div class="feature-container">
+  <div class="header">
+    <h1>دليل الحسابات (COA)</h1>
+    <button class="btn btn-primary">إضافة حساب</button>
+  </div>
+
+  <div class="card glass">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>كود الحساب</th>
+          <th>اسم الحساب</th>
+          <th>النوع</th>
+          <th>الرصيد الحقيقي</th>
+          <th>نوع الحساب</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (acc of accounts(); track acc.id) {
+          <tr class="animate-fade-in">
+            <td><code>{{ acc.code }}</code></td>
+            <td [style.padding-right.px]="(acc.code.length - 4) * 10">
+              @if (acc.isGroup) {
+                <span class="material-icons folder-icon">folder</span>
+              } @else {
+                <span class="material-icons file-icon">description</span>
+              }
+              {{ acc.name }}
+            </td>
+            <td>{{ acc.type }}</td>
+            <td>{{ acc.balance | number:'1.2-2' }}</td>
+            <td>
+              <span class="badge" [class.badge-group]="acc.isGroup">
+                {{ acc.isGroup ? 'رئيسي' : 'فرعي' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="empty-msg">دليل الحسابات فارغ</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

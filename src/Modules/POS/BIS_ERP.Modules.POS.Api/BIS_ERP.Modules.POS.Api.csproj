@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\BIS_ERP.Modules.POS.Infrastructure\BIS_ERP.Modules.POS.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Shared\BIS_ERP.Shared.Application\BIS_ERP.Shared.Application.csproj" />
+    <ProjectReference Include="..\..\Inventory\BIS_ERP.Modules.Inventory.Api\BIS_ERP.Modules.Inventory.Api.csproj" />
+    <ProjectReference Include="..\..\Finance\BIS_ERP.Modules.Finance.Api\BIS_ERP.Modules.Finance.Api.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

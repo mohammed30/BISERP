@@ -1,0 +1,80 @@
+.jv-header {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.jv-table-container {
+  overflow-x: auto;
+}
+
+.jv-table th {
+  background-color: var(--surface-light);
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.amount-input {
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+}
+
+.text-debit { color: #10b981; }
+.text-credit { color: #ef4444; }
+
+.totals-row {
+  background-color: var(--surface-light);
+  font-weight: bold;
+}
+
+.totals-row td {
+  padding: 1rem;
+}
+
+.balance-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  width: fit-content;
+  font-size: 0.85rem;
+}
+
+.balance-status.balanced {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.table-actions {
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.btn-delete {
+  color: #94a3b8;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.full-width {
+  grid-column: span 1;
+}
+
+@media (max-width: 768px) {
+  .jv-header {
+    grid-template-columns: 1fr;
+  }
+}
